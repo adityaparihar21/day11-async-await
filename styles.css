@@ -1,0 +1,187 @@
+/* =========================================
+   Typography Imports
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+/* =========================================
+   Design Tokens
+   ========================================= */
+:root {
+  --bg-color: #f4f4f0; 
+  --card-bg: #ffffff;
+  --text-main: #111111;
+  --accent-color: #FF5500; /* Safety Orange! */
+  --border-color: #111111;
+  --border-width: 3px;
+  --shadow-solid: 6px 6px 0px #111111;
+  --shadow-pressed: 2px 2px 0px #111111;
+}
+
+/* =========================================
+   Global Reset & Base Styles
+   ========================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: 'Space Grotesk', -apple-system, sans-serif;
+  line-height: 1.6;
+  padding: 3rem 1.5rem;
+  background-image: radial-gradient(#d4d4d4 1px, transparent 0);
+  background-size: 20px 20px; 
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   Typography & Header
+   ========================================= */
+h1 {
+  text-align: center;
+  font-size: 3.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -2px;
+  margin-bottom: 3rem;
+  color: var(--text-main);
+  text-shadow: 3px 3px 0px var(--accent-color);
+}
+
+/* =========================================
+   Search Input
+   ========================================= */
+#search-input {
+  width: 100%;
+  max-width: 600px;
+  display: block;
+  margin: 0 auto 4rem auto;
+  padding: 1.25rem 1.5rem;
+  font-family: 'Space Mono', monospace;
+  font-size: 1.1rem;
+  color: var(--text-main);
+  background-color: var(--card-bg);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: 0; 
+  box-shadow: var(--shadow-solid);
+  transition: all 0.15s ease-out;
+}
+
+#search-input::placeholder {
+  color: #888;
+  font-style: italic;
+}
+
+#search-input:focus {
+  outline: none;
+  background-color: var(--accent-color);
+  transform: translate(2px, 2px);
+  box-shadow: 4px 4px 0px var(--border-color);
+}
+
+/* =========================================
+   Status Messages & Animations
+   ========================================= */
+.status-message {
+  text-align: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 3rem 0;
+  padding: 1rem;
+  border: var(--border-width) dashed var(--border-color);
+  background: var(--card-bg);
+  box-shadow: var(--shadow-solid);
+}
+
+.error {
+  background-color: var(--accent-color);
+  color: #fff;
+  border-style: solid;
+}
+
+/* THIS IS THE MAGIC CLASS THAT HIDES THINGS */
+.hidden {
+  display: none !important;
+}
+
+/* =========================================
+   Grid Layout
+   ========================================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2.5rem;
+}
+
+/* =========================================
+   User Cards
+   ========================================= */
+.user-card {
+  background: var(--card-bg);
+  padding: 1.5rem;
+  border: var(--border-width) solid var(--border-color);
+  box-shadow: var(--shadow-solid);
+  transition: all 0.15s ease-out;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.user-card:hover {
+  transform: translate(4px, 4px);
+  box-shadow: var(--shadow-pressed);
+  background-color: #fafafa;
+}
+
+.user-card h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: var(--border-width) solid var(--border-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-card p {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.4;
+}
+
+.user-card strong {
+  font-family: 'Space Grotesk', sans-serif;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  background-color: var(--text-main);
+  color: var(--card-bg);
+  padding: 2px 6px;
+  width: fit-content;
+  margin-bottom: 2px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  body {
+    padding: 1.5rem 1rem;
+  }
+  h1 {
+    font-size: 2.5rem;
+  }
+  .grid {
+    gap: 1.5rem;
+  }
+}
